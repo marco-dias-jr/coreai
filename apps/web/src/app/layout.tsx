@@ -1,20 +1,7 @@
 import './globals.css';
 import type { ReactNode } from 'react';
-import { Inter, JetBrains_Mono } from 'next/font/google';
 import { TenantProvider } from '@/context/tenant-context';
 import { TopNav } from '@/components/top-nav';
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
-});
 
 export const metadata = {
   title: 'CoreAi — Governed Billing Operations',
@@ -23,7 +10,7 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" className={`dark bg-neutral-950 text-neutral-100 antialiased ${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="pt-BR" className="dark bg-neutral-950 text-neutral-100 antialiased font-sans">
       <body className="min-h-screen flex flex-col bg-neutral-950 text-neutral-100 font-sans selection:bg-neutral-800 selection:text-white">
         <TenantProvider>
           <TopNav />

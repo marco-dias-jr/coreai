@@ -119,45 +119,39 @@ export default function TraceExplorerPage() {
   const getSpanTypeBadge = (type: string) => {
     switch (type) {
       case 'llm_attempt':
-        return <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-cyan-950 text-cyan-300 border border-cyan-800">LLM Call</span>;
+        return <span className="px-1.5 py-0.5 rounded-sm text-[10px] font-mono bg-neutral-900 text-neutral-200 border border-neutral-700">LLM Call</span>;
       case 'tool_execution':
-        return <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-indigo-950 text-indigo-300 border border-indigo-800">Tool Exec</span>;
+        return <span className="px-1.5 py-0.5 rounded-sm text-[10px] font-mono bg-neutral-900 text-neutral-300 border border-neutral-700">Tool Exec</span>;
       case 'budget_block':
-        return <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-rose-950 text-rose-300 border border-rose-800">Budget Block</span>;
+        return <span className="px-1.5 py-0.5 rounded-sm text-[10px] font-mono bg-neutral-900 text-neutral-400 border border-neutral-600 font-semibold">Budget Block</span>;
       case 'policy_denied':
-        return <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-amber-950 text-amber-300 border border-amber-800">Policy Denied</span>;
+        return <span className="px-1.5 py-0.5 rounded-sm text-[10px] font-mono bg-neutral-900 text-neutral-300 border border-neutral-600">Policy Denied</span>;
       case 'approval_resolution':
-        return <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-950 text-emerald-300 border border-emerald-800">HITL Resolution</span>;
+        return <span className="px-1.5 py-0.5 rounded-sm text-[10px] font-mono bg-neutral-900 text-neutral-100 border border-neutral-500 font-semibold">HITL Resolution</span>;
       default:
-        return <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-400">{type}</span>;
+        return <span className="px-1.5 py-0.5 rounded-sm text-[10px] font-mono bg-neutral-900 text-neutral-400 border border-neutral-800">{type}</span>;
     }
   };
 
   const getTierBadge = (tier?: string | null) => {
     if (!tier) return null;
-    const colors =
-      tier === 'FAST'
-        ? 'bg-blue-950 text-blue-300 border-blue-800'
-        : tier === 'SMART'
-        ? 'bg-purple-950 text-purple-300 border-purple-800'
-        : 'bg-amber-950 text-amber-300 border-amber-800';
     return (
-      <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono border ${colors}`}>
+      <span className="px-1.5 py-0.5 rounded-sm text-[10px] font-mono bg-neutral-900 text-neutral-300 border border-neutral-700">
         {tier}
       </span>
     );
   };
 
   return (
-    <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5">
       {/* Coluna 1: Lista de Sessões (3 colunas) */}
-      <div className="lg:col-span-3 flex flex-col bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl">
-        <div className="p-3.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
-          <span className="text-sm font-semibold text-slate-100">Sessões Gravadas</span>
+      <div className="lg:col-span-3 flex flex-col bg-neutral-950 border border-neutral-800 rounded-sm overflow-hidden shadow-sm">
+        <div className="p-3.5 bg-neutral-900/60 border-b border-neutral-800 flex items-center justify-between">
+          <span className="text-sm font-semibold text-neutral-100">Sessões Gravadas</span>
           <button
             onClick={loadSessions}
             disabled={isLoadingSessions}
-            className="text-xs text-cyan-400 hover:text-cyan-300 font-mono"
+            className="text-xs text-neutral-400 hover:text-neutral-200 font-mono"
           >
             {isLoadingSessions ? '...' : '↻'}
           </button>
@@ -165,7 +159,7 @@ export default function TraceExplorerPage() {
 
         <div className="flex-1 p-2 space-y-1.5 overflow-y-auto max-h-[700px]">
           {sessions.length === 0 ? (
-            <div className="p-4 text-center text-xs font-mono text-slate-500">
+            <div className="p-4 text-center text-xs font-mono text-neutral-400">
               Nenhuma sessão encontrada.
             </div>
           ) : (
@@ -173,35 +167,35 @@ export default function TraceExplorerPage() {
               <button
                 key={s.id}
                 onClick={() => setSelectedSessionId(s.id)}
-                className={`w-full text-left p-2.5 rounded-lg border transition-all ${
+                className={`w-full text-left p-2.5 rounded-sm border transition-all ${
                   selectedSessionId === s.id
-                    ? 'bg-slate-800/90 border-cyan-500/80 shadow-md'
-                    : 'bg-slate-950 border-slate-800/80 hover:border-slate-700'
+                    ? 'bg-neutral-900 border-neutral-500 shadow-sm'
+                    : 'bg-neutral-900/40 border-neutral-800 hover:border-neutral-700'
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-medium text-slate-200 truncate max-w-[130px]">
+                  <span className="font-mono text-xs font-medium text-neutral-200 truncate max-w-[130px]">
                     {s.id}
                   </span>
                   <span
-                    className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
+                    className={`text-[10px] font-mono px-1.5 py-0.5 rounded-sm border ${
                       s.status === 'completed'
-                        ? 'bg-emerald-950 text-emerald-300'
+                        ? 'bg-neutral-800 text-neutral-200 border-neutral-600'
                         : s.status === 'awaiting_approval'
-                        ? 'bg-amber-950 text-amber-300'
-                        : 'bg-slate-800 text-slate-400'
+                        ? 'bg-neutral-900 text-neutral-100 border-neutral-500 font-semibold'
+                        : 'bg-neutral-900 text-neutral-400 border-neutral-800'
                     }`}
                   >
                     {s.status}
                   </span>
                 </div>
-                <div className="flex items-center justify-between mt-2 text-[10px] font-mono text-slate-400">
-                  <span className="text-emerald-400 font-semibold">
+                <div className="flex items-center justify-between mt-2 text-[10px] font-mono text-neutral-400">
+                  <span className="text-neutral-200 font-semibold">
                     ${s.totalCostUsd.toFixed(4)}
                   </span>
                   <span>{s.totalTokens} tokens</span>
                 </div>
-                <div className="text-[9px] font-mono text-slate-500 mt-1">
+                <div className="text-[9px] font-mono text-neutral-400 mt-1">
                   {new Date(s.createdAt).toLocaleString()}
                 </div>
               </button>
@@ -211,11 +205,11 @@ export default function TraceExplorerPage() {
       </div>
 
       {/* Coluna 2: Timeline de Spans & Ações de Replay (5 colunas) */}
-      <div className="lg:col-span-5 flex flex-col bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl">
-        <div className="p-3.5 bg-slate-950 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+      <div className="lg:col-span-5 flex flex-col bg-neutral-950 border border-neutral-800 rounded-sm overflow-hidden shadow-sm">
+        <div className="p-3.5 bg-neutral-900/60 border-b border-neutral-800 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-semibold text-slate-100">Timeline de Execution Spans</h3>
-            <p className="text-[11px] font-mono text-slate-400">
+            <h3 className="text-sm font-semibold text-neutral-100">Timeline de Execution Spans</h3>
+            <p className="text-[11px] font-mono text-neutral-400">
               Spans rastreados: {sessionDetail?.spans.length || 0}
             </p>
           </div>
@@ -225,14 +219,14 @@ export default function TraceExplorerPage() {
             <button
               onClick={() => handleRunReplay('audit')}
               disabled={isRunningReplay || !selectedSessionId}
-              className="px-2.5 py-1 text-xs font-mono font-medium rounded bg-indigo-950 text-indigo-300 border border-indigo-800 hover:bg-indigo-900 transition-colors disabled:opacity-50"
+              className="px-2.5 py-1 text-xs font-mono font-medium rounded-sm bg-neutral-900 text-neutral-300 border border-neutral-700 hover:bg-neutral-800 transition-colors disabled:opacity-50"
             >
               Audit Replay
             </button>
             <button
               onClick={() => handleRunReplay('dry_run')}
               disabled={isRunningReplay || !selectedSessionId}
-              className="px-2.5 py-1 text-xs font-mono font-medium rounded bg-cyan-950 text-cyan-300 border border-cyan-800 hover:bg-cyan-900 transition-colors disabled:opacity-50"
+              className="px-2.5 py-1 text-xs font-mono font-medium rounded-sm bg-neutral-100 text-neutral-900 hover:bg-white transition-colors disabled:opacity-50"
             >
               Dry-Run Replay
             </button>
@@ -242,11 +236,11 @@ export default function TraceExplorerPage() {
         {/* Lista de Spans */}
         <div className="flex-1 p-3 space-y-2 overflow-y-auto max-h-[700px]">
           {isLoadingDetail ? (
-            <div className="p-6 text-center text-xs font-mono text-cyan-400">
+            <div className="p-6 text-center text-xs font-mono text-neutral-400">
               Carregando spans da sessão...
             </div>
           ) : !sessionDetail || sessionDetail.spans.length === 0 ? (
-            <div className="p-6 text-center text-xs font-mono text-slate-500">
+            <div className="p-6 text-center text-xs font-mono text-neutral-400">
               Nenhum span registrado nesta sessão.
             </div>
           ) : (
@@ -254,45 +248,45 @@ export default function TraceExplorerPage() {
               <div
                 key={span.id}
                 onClick={() => setSelectedSpan(span)}
-                className={`p-3 rounded-lg border cursor-pointer transition-all ${
+                className={`p-3 rounded-sm border cursor-pointer transition-all ${
                   selectedSpan?.id === span.id
-                    ? 'bg-slate-800 border-cyan-500 shadow-md'
-                    : 'bg-slate-950 border-slate-800 hover:border-slate-700'
+                    ? 'bg-neutral-900 border-neutral-500 shadow-sm'
+                    : 'bg-neutral-900/40 border-neutral-800 hover:border-neutral-700'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1.5">
                   <div className="flex items-center space-x-2">
-                    <span className="font-mono text-xs text-slate-400 font-bold">
+                    <span className="font-mono text-xs text-neutral-400 font-bold">
                       #{span.stepIndex}
                     </span>
                     {getSpanTypeBadge(span.spanType)}
                     {getTierBadge(span.tier)}
                   </div>
                   <span
-                    className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
+                    className={`text-[10px] font-mono px-1.5 py-0.5 rounded-sm border ${
                       span.status === 'success'
-                        ? 'text-emerald-400 bg-emerald-950/60'
+                        ? 'text-neutral-200 bg-neutral-800 border-neutral-700'
                         : span.status === 'failed'
-                        ? 'text-rose-400 bg-rose-950/60'
-                        : 'text-amber-400 bg-amber-950/60'
+                        ? 'text-neutral-300 bg-neutral-900 border-neutral-600 font-semibold'
+                        : 'text-neutral-400 bg-neutral-900 border-neutral-800'
                     }`}
                   >
                     {span.status}
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between text-xs font-mono text-slate-300 mt-1">
+                <div className="flex items-center justify-between text-xs font-mono text-neutral-300 mt-1">
                   <span>
                     {span.provider} / {span.model}
                   </span>
-                  <span className="text-slate-400">{span.latencyMs}ms</span>
+                  <span className="text-neutral-400">{span.latencyMs}ms</span>
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mt-2 pt-1.5 border-t border-slate-900">
+                <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400 mt-2 pt-1.5 border-t border-neutral-800/80">
                   <span>
                     Tokens: {span.inputTokens} in / {span.outputTokens} out
                   </span>
-                  <span className="text-emerald-400 font-semibold">
+                  <span className="text-neutral-200 font-semibold">
                     ${span.costUsd.toFixed(5)}
                   </span>
                 </div>
@@ -303,9 +297,9 @@ export default function TraceExplorerPage() {
       </div>
 
       {/* Coluna 3: Painel de Inspeção & Comparativo de Replay (4 colunas) */}
-      <div className="lg:col-span-4 flex flex-col bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl">
-        <div className="p-3.5 bg-slate-950 border-b border-slate-800">
-          <h3 className="text-sm font-semibold text-slate-100">
+      <div className="lg:col-span-4 flex flex-col bg-neutral-950 border border-neutral-800 rounded-sm overflow-hidden shadow-sm">
+        <div className="p-3.5 bg-neutral-900/60 border-b border-neutral-800">
+          <h3 className="text-sm font-semibold text-neutral-100">
             {dryRunResult
               ? 'Resultado Dry-Run Replay'
               : auditResult
@@ -316,7 +310,7 @@ export default function TraceExplorerPage() {
 
         <div className="flex-1 p-3 overflow-y-auto max-h-[700px] text-xs font-mono">
           {replayError && (
-            <div className="p-3 mb-3 bg-rose-950/80 border border-rose-800 rounded text-rose-300 text-xs">
+            <div className="p-3 mb-3 bg-neutral-900 border border-neutral-700 rounded-sm text-neutral-300 text-xs">
               {replayError}
             </div>
           )}
@@ -324,9 +318,9 @@ export default function TraceExplorerPage() {
           {/* Comparativo de Dry-Run */}
           {dryRunResult && (
             <div className="space-y-3">
-              <div className="p-2.5 bg-cyan-950/40 border border-cyan-800 rounded">
-                <div className="text-cyan-300 font-bold mb-1">Dry-Run Policy Evaluation</div>
-                <div className="text-slate-400 text-[11px]">
+              <div className="p-2.5 bg-neutral-900 border border-neutral-700 rounded-sm">
+                <div className="text-neutral-200 font-bold mb-1">Dry-Run Policy Evaluation</div>
+                <div className="text-neutral-400 text-[11px]">
                   Turnos avaliados: {dryRunResult.evaluatedTurns}
                 </div>
               </div>
@@ -334,43 +328,41 @@ export default function TraceExplorerPage() {
               {dryRunResult.comparisons.map((c) => (
                 <div
                   key={c.turnIndex}
-                  className={`p-3 rounded-lg border ${
-                    c.match ? 'bg-slate-950 border-emerald-800/60' : 'bg-slate-950 border-amber-800/60'
-                  }`}
+                  className="p-3 rounded-sm border bg-neutral-900/40 border-neutral-800"
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-bold text-slate-200">Turno #{c.turnIndex}</span>
+                    <span className="font-bold text-neutral-200">Turno #{c.turnIndex}</span>
                     <span
-                      className={`px-1.5 py-0.5 rounded text-[10px] ${
-                        c.match ? 'bg-emerald-950 text-emerald-300' : 'bg-amber-950 text-amber-300'
+                      className={`px-1.5 py-0.5 rounded-sm text-[10px] border ${
+                        c.match ? 'bg-neutral-800 text-neutral-200 border-neutral-600' : 'bg-neutral-900 text-neutral-100 border-neutral-500 font-semibold'
                       }`}
                     >
                       {c.match ? 'MATCH' : 'DIVERGENCE'}
                     </span>
                   </div>
 
-                  <div className="text-slate-400 text-[10px] mb-2 truncate">
+                  <div className="text-neutral-400 text-[10px] mb-2 truncate">
                     &quot;{c.promptPreview}&quot;
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 text-[10px] pt-2 border-t border-slate-800">
+                  <div className="grid grid-cols-2 gap-2 text-[10px] pt-2 border-t border-neutral-800">
                     <div>
-                      <span className="text-slate-500 block">Histórico:</span>
-                      <span className="text-slate-300 font-semibold">{c.historical.tier}</span>
-                      <div className="text-slate-400">{c.historical.model}</div>
+                      <span className="text-neutral-400 block">Histórico:</span>
+                      <span className="text-neutral-300 font-semibold">{c.historical.tier}</span>
+                      <div className="text-neutral-400">{c.historical.model}</div>
                     </div>
                     <div>
-                      <span className="text-slate-500 block">Dry-Run:</span>
-                      <span className="text-cyan-300 font-semibold">
+                      <span className="text-neutral-400 block">Dry-Run:</span>
+                      <span className="text-neutral-200 font-semibold">
                         {c.dryRun.suggestedTier}
                       </span>
-                      <div className="text-slate-400">
+                      <div className="text-neutral-400">
                         Conf: {(c.dryRun.confidence * 100).toFixed(0)}%
                       </div>
                     </div>
                   </div>
                   {c.dryRun.reasons.length > 0 && (
-                    <div className="mt-2 text-[10px] text-slate-400">
+                    <div className="mt-2 text-[10px] text-neutral-400">
                       Motivos: {c.dryRun.reasons.join(', ')}
                     </div>
                   )}
@@ -382,37 +374,37 @@ export default function TraceExplorerPage() {
           {/* Resultado de Audit Replay */}
           {auditResult && !dryRunResult && (
             <div className="space-y-3">
-              <div className="p-2.5 bg-indigo-950/40 border border-indigo-800 rounded">
-                <div className="text-indigo-300 font-bold mb-1">
+              <div className="p-2.5 bg-neutral-900 border border-neutral-700 rounded-sm">
+                <div className="text-neutral-200 font-bold mb-1">
                   Validação de Integridade: {auditResult.valid ? 'Íntegra' : 'Inconsistente'}
                 </div>
-                <div className="text-slate-400 text-[11px]">
+                <div className="text-neutral-400 text-[11px]">
                   Turnos: {auditResult.totalTurns} | Spans: {auditResult.totalSpans} | Custo: $
                   {auditResult.totalCostUsd.toFixed(4)}
                 </div>
               </div>
 
               {auditResult.timeline.map((item) => (
-                <div key={item.turnIndex} className="p-3 bg-slate-950 border border-slate-800 rounded-lg">
-                  <div className="font-bold text-cyan-400 mb-1">Turno #{item.turnIndex}</div>
-                  <div className="text-slate-300 text-[11px] mb-2 bg-slate-900 p-2 rounded">
-                    <span className="text-slate-500 block text-[9px]">Prompt:</span>
+                <div key={item.turnIndex} className="p-3 bg-neutral-900/40 border border-neutral-800 rounded-sm">
+                  <div className="font-bold text-neutral-200 mb-1">Turno #{item.turnIndex}</div>
+                  <div className="text-neutral-300 text-[11px] mb-2 bg-neutral-900 p-2 rounded-sm border border-neutral-800">
+                    <span className="text-neutral-400 block text-[9px]">Prompt:</span>
                     {item.userPrompt}
                   </div>
-                  <div className="text-slate-300 text-[11px] bg-slate-900 p-2 rounded">
-                    <span className="text-slate-500 block text-[9px]">Resposta:</span>
+                  <div className="text-neutral-300 text-[11px] bg-neutral-900 p-2 rounded-sm border border-neutral-800">
+                    <span className="text-neutral-400 block text-[9px]">Resposta:</span>
                     {item.modelResponse}
                   </div>
                   {item.toolCalls.length > 0 && (
                     <div className="mt-2 space-y-1">
-                      <span className="text-[10px] text-slate-500">Tool Calls:</span>
+                      <span className="text-[10px] text-neutral-400">Tool Calls:</span>
                       {item.toolCalls.map((tc, idx) => (
                         <div
                           key={idx}
-                          className="flex items-center justify-between text-[10px] bg-slate-900/60 px-2 py-1 rounded"
+                          className="flex items-center justify-between text-[10px] bg-neutral-900 px-2 py-1 rounded-sm border border-neutral-800"
                         >
-                          <span className="text-indigo-300">{tc.toolName}</span>
-                          <span className="text-emerald-400">${tc.costUsd.toFixed(4)}</span>
+                          <span className="text-neutral-300">{tc.toolName}</span>
+                          <span className="text-neutral-200">${tc.costUsd.toFixed(4)}</span>
                         </div>
                       ))}
                     </div>
@@ -426,30 +418,30 @@ export default function TraceExplorerPage() {
           {!dryRunResult && !auditResult && selectedSpan && (
             <div className="space-y-3">
               <div>
-                <span className="text-slate-500 block text-[10px]">ID do Span:</span>
-                <span className="text-cyan-400 font-mono text-[11px] break-all">
+                <span className="text-neutral-400 block text-[10px]">ID do Span:</span>
+                <span className="text-neutral-200 font-mono text-[11px] break-all">
                   {selectedSpan.id}
                 </span>
               </div>
 
               <div>
-                <span className="text-slate-500 block text-[10px]">Raw Input (Sanitizado com PII Redactor):</span>
-                <pre className="mt-1 p-2 bg-slate-950 border border-slate-800 rounded text-[11px] text-slate-300 whitespace-pre-wrap max-h-48 overflow-y-auto">
+                <span className="text-neutral-400 block text-[10px]">Raw Input (Sanitizado com PII Redactor):</span>
+                <pre className="mt-1 p-2 bg-neutral-900/80 border border-neutral-800 rounded-sm text-[11px] text-neutral-300 whitespace-pre-wrap max-h-48 overflow-y-auto">
                   {selectedSpan.rawInput || '(Vazio)'}
                 </pre>
               </div>
 
               <div>
-                <span className="text-slate-500 block text-[10px]">Raw Output (Sanitizado com PII Redactor):</span>
-                <pre className="mt-1 p-2 bg-slate-950 border border-slate-800 rounded text-[11px] text-slate-300 whitespace-pre-wrap max-h-48 overflow-y-auto">
+                <span className="text-neutral-400 block text-[10px]">Raw Output (Sanitizado com PII Redactor):</span>
+                <pre className="mt-1 p-2 bg-neutral-900/80 border border-neutral-800 rounded-sm text-[11px] text-neutral-300 whitespace-pre-wrap max-h-48 overflow-y-auto">
                   {selectedSpan.rawOutput || '(Vazio)'}
                 </pre>
               </div>
 
               {selectedSpan.metadata && Object.keys(selectedSpan.metadata).length > 0 && (
                 <div>
-                  <span className="text-slate-500 block text-[10px]">Metadados:</span>
-                  <pre className="mt-1 p-2 bg-slate-950 border border-slate-800 rounded text-[10px] text-slate-400 overflow-x-auto">
+                  <span className="text-neutral-400 block text-[10px]">Metadados:</span>
+                  <pre className="mt-1 p-2 bg-neutral-900/80 border border-neutral-800 rounded-sm text-[10px] text-neutral-400 overflow-x-auto">
                     {JSON.stringify(selectedSpan.metadata, null, 2)}
                   </pre>
                 </div>
@@ -458,7 +450,7 @@ export default function TraceExplorerPage() {
           )}
 
           {!dryRunResult && !auditResult && !selectedSpan && (
-            <div className="text-center py-12 text-slate-500">
+            <div className="text-center py-12 text-neutral-400">
               Selecione um span na timeline para inspecionar payloads sanitizados.
             </div>
           )}
