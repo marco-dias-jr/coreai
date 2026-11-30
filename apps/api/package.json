@@ -1,0 +1,41 @@
+{
+    "name":  "@coreai/api",
+    "version":  "0.1.0",
+    "private":  true,
+    "scripts":  {
+                    "test":  "vitest run",
+                    "db:generate":  "drizzle-kit generate",
+                    "db:migrate":  "tsx src/db/migrate.ts",
+                    "db:seed":  "tsx src/db/seed.ts",
+                    "build":  "nest build",
+                    "prebuild":  "pnpm --filter @coreai/shared build",
+                    "start":  "node dist/main.js",
+                    "pretest":  "pnpm --filter @coreai/shared build",
+                    "typecheck":  "pnpm --filter @coreai/shared build \u0026\u0026 tsc -p .",
+                    "db:reset":  "tsx src/db/reset.ts \u0026\u0026 tsx src/db/migrate.ts \u0026\u0026 tsx src/db/seed.ts"
+                },
+    "dependencies":  {
+                         "@coreai/shared":  "workspace:*",
+                         "@nestjs/common":  "^10.4.0",
+                         "@nestjs/core":  "^10.4.0",
+                         "@nestjs/platform-express":  "^10.4.0",
+                         "@neondatabase/serverless":  "^0.10.4",
+                         "dotenv":  "^16.4.0",
+                         "drizzle-orm":  "^0.38.0",
+                         "reflect-metadata":  "^0.2.2",
+                         "rxjs":  "^7.8.1",
+                         "ws":  "^8.18.0",
+                         "zod":  "^3.24.0"
+                     },
+    "devDependencies":  {
+                            "@types/node":  "^22.10.0",
+                            "@types/ws":  "^8.5.13",
+                            "drizzle-kit":  "^0.30.0",
+                            "tsx":  "^4.19.0",
+                            "typescript":  "^5.7.0",
+                            "unplugin-swc":  "^1.5.1",
+                            "@swc/core":  "^1.10.0",
+                            "vitest":  "^2.1.8",
+                            "@nestjs/cli":  "^10.4.0"
+                        }
+}

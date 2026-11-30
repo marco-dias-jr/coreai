@@ -1,0 +1,15 @@
+{
+    "name":  "coreai",
+    "private":  true,
+    "packageManager":  "pnpm@9.15.0",
+    "scripts":  {
+                    "db:generate":  "pnpm --filter @coreai/api db:generate",
+                    "db:migrate":  "pnpm --filter @coreai/api db:migrate",
+                    "db:seed":  "pnpm --filter @coreai/api db:seed",
+                    "test":  "pnpm -r test",
+                    "typecheck":  "pnpm -r typecheck",
+                    "build":  "pnpm --filter @coreai/shared build \u0026\u0026 pnpm --filter @coreai/api build",
+                    "postinstall":  "pnpm --filter @coreai/shared build",
+                    "db:reset":  "pnpm --filter @coreai/api db:reset"
+                }
+}
