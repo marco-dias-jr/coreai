@@ -1,1 +1,32 @@
-{ "extends": "../../tsconfig.base.json", "compilerOptions": { "jsx": "preserve", "lib": ["dom","esnext"], "plugins": [{"name":"next"}], "allowJs": true, "incremental": true }, "include": ["next-env.d.ts","src"] }
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "preserve",
+    "lib": [
+      "dom",
+      "esnext"
+    ],
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "allowJs": true,
+    "incremental": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "src/*"
+      ]
+    },
+    "isolatedModules": true
+  },
+  "include": [
+    "next-env.d.ts",
+    "src",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
