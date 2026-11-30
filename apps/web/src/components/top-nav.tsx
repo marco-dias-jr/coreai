@@ -26,24 +26,22 @@ export function TopNav() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-neutral-950/95 backdrop-blur-sm border-b border-neutral-800 text-neutral-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo & Marca (Sem o C de CoreAi) */}
-          <div className="flex items-center space-x-8">
-            <Link href="/" className="flex items-center group">
-              <div className="flex flex-col">
-                <span className="font-semibold tracking-tight text-white text-base leading-none group-hover:text-neutral-300 transition-colors">
-                  CoreAi
-                </span>
-                <span className="text-[10px] text-neutral-400 uppercase tracking-widest font-mono mt-0.5">
-                  Governed Billing Operations
-                </span>
-              </div>
+    <header className="sticky top-0 z-50 bg-black border-b border-neutral-800 text-neutral-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="flex items-center justify-between h-14">
+          {/* Logo & Marca */}
+          <div className="flex items-center space-x-6">
+            <Link href="/" className="flex flex-col">
+              <span className="font-mono font-bold tracking-tight text-white text-sm leading-none">
+                CoreAi
+              </span>
+              <span className="text-[10px] text-neutral-400 uppercase tracking-wider font-mono mt-0.5">
+                GOVERNED BILLING OPERATIONS
+              </span>
             </Link>
 
             {/* Links de Navegação */}
-            <nav className="hidden md:flex space-x-1">
+            <nav className="flex space-x-1">
               {navLinks.map((link) => {
                 const isActive =
                   pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
@@ -51,15 +49,15 @@ export function TopNav() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`relative px-3 py-1.5 rounded-sm text-sm font-medium transition-colors flex items-center space-x-2 border ${
+                    className={`px-3 py-1 text-xs font-mono transition-colors flex items-center space-x-1.5 rounded-sm border ${
                       isActive
-                        ? 'bg-neutral-800 text-white border-neutral-700'
-                        : 'border-transparent text-neutral-400 hover:text-neutral-200 hover:bg-neutral-900'
+                        ? 'bg-neutral-900 border-neutral-700 text-white'
+                        : 'border-transparent text-neutral-400 hover:text-white hover:bg-neutral-950'
                     }`}
                   >
                     <span>{link.label}</span>
                     {link.badge !== undefined && (
-                      <span className="inline-flex items-center justify-center px-1.5 py-0.2 text-[10px] font-mono font-semibold leading-none text-white bg-neutral-700 border border-neutral-600 rounded-sm">
+                      <span className="px-1 text-[10px] font-mono bg-white text-black font-bold rounded-sm">
                         {link.badge}
                       </span>
                     )}
@@ -70,65 +68,52 @@ export function TopNav() {
           </div>
 
           {/* Seletor de Tenant */}
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-3">
             {isLoadingTenants ? (
-              <span className="text-xs text-neutral-500 font-mono">Carregando tenants...</span>
+              <span className="text-xs text-neutral-400 font-mono">Carregando...</span>
+            ) : tenants.length === 0 ? (
+              <span className="text-xs text-amber-500 font-mono" title="Verifique se a API está rodando na porta 3001">
+                API Desconectada (Porta 3001)
+              </span>
             ) : (
-              <div className="flex items-center space-x-3">
-                <div className="flex flex-col items-end">
-                  <label htmlFor="tenant-select" className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider">
-                    Tenant Ativo
-                  </label>
-                  <select
-                    id="tenant-select"
-                    value={selectedTenant?.id || ''}
-                    onChange={(e) => setSelectedTenantId(e.target.value)}
-                    className="bg-neutral-900 border border-neutral-700 text-neutral-200 text-xs rounded-sm px-2.5 py-1 focus:outline-none focus:border-neutral-400 font-medium cursor-pointer"
-                  >
-                    {tenants.map((t) => (
-                      <option key={t.id} value={t.id}>
-                        {t.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+              <div className="flex items-center space-x-2">
+                <label htmlFor="tenant-select" className="text-[10px] font-mono text-neutral-400 uppercase">
+                  TENANT ATIVO:
+                </label>
+                <select
+                  id="tenant-select"
+                  value={selectedTenant?.id || ''}
+                  onChange={(e) => setSelectedTenantId(e.target.value)}
+                  className="bg-black border border-neutral-700 text-white text-xs px-2 py-1 font-mono rounded-sm focus:outline-none focus:border-neutral-500"
+                >
+                  {tenants.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.name}
+                    </option>
+                  ))}
+                </select>
               </div>
             )}
           </div>
         </div>
 
-        {/* Barra de Políticas do Tenant Selecionado */}
+        {/* Barra de Políticas */}
         {selectedTenant && (
-          <div className="py-2 border-t border-neutral-800 flex flex-wrap items-center justify-between text-[11px] font-mono text-neutral-400">
+          <div className="py-1.5 border-t border-neutral-800 flex flex-wrap items-center justify-between text-[11px] font-mono text-neutral-400">
             <div className="flex items-center space-x-4">
-              <div className="flex items-center space-x-1.5">
-                <span className="text-neutral-400">Teto Tarefa:</span>
-                <span className="text-neutral-200 font-medium">
-                  ${selectedTenant.perTaskBudgetUsd.toFixed(3)} USD
-                </span>
+              <div>
+                Teto Tarefa: <span className="text-white">${selectedTenant.maxTaskBudgetUsd.toFixed(3)} USD</span>
               </div>
-              <div className="flex items-center space-x-1.5">
-                <span className="text-neutral-400">Auto-Aprovação:</span>
-                <span className="text-neutral-200 font-medium">
-                  R$ {selectedTenant.autoApproveLimitBrl.toFixed(2)}
-                </span>
+              <div>
+                Auto-Aprovação: <span className="text-white">R$ {selectedTenant.autoApproveLimitBrl.toFixed(2)}</span>
               </div>
-              <div className="hidden lg:flex items-center space-x-1.5">
-                <span className="text-neutral-400">Tools Permitidas:</span>
-                <div className="flex space-x-1">
-                  {selectedTenant.allowedTools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="px-1.5 py-0.5 rounded-sm bg-neutral-900 border border-neutral-800 text-neutral-300 text-[10px]"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
+              <div className="hidden md:flex items-center space-x-1">
+                <span>Tools:</span>
+                <span className="text-neutral-300">[{selectedTenant.allowedTools.join(', ')}]</span>
               </div>
             </div>
-            <div className="text-neutral-400 text-[10px]">
-              Tenant ID: <span className="text-neutral-300">{selectedTenant.id}</span>
+            <div>
+              ID: <span className="text-neutral-300">{selectedTenant.id}</span>
             </div>
           </div>
         )}

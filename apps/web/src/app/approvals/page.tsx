@@ -18,8 +18,12 @@ export default function ApprovalsPage() {
     if (!selectedTenant) return;
     try {
       setIsLoading(true);
-      const data = await fetchApi<ApprovalRequest[]>('/api/approvals', {}, selectedTenant.id);
-      setApprovals(data);
+      const res = await fetchApi<{ count: number; approvals: ApprovalRequest[] }>(
+        '/api/approvals',
+        {},
+        selectedTenant.id
+      );
+      setApprovals(res.approvals || []);
     } catch {
       // Ignora erro
     } finally {

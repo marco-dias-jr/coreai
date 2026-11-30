@@ -2,8 +2,9 @@
     "name":  "@coreai/api",
     "version":  "0.1.0",
     "private":  true,
-    "scripts":  {
-                    "test":  "vitest run",
+    "scripts": {
+        "dev": "nest start --watch",
+        "test": "vitest run",
                     "db:generate":  "drizzle-kit generate",
                     "db:migrate":  "tsx src/db/migrate.ts",
                     "db:seed":  "tsx src/db/seed.ts",

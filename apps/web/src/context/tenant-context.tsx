@@ -26,10 +26,11 @@ export function TenantProvider({ children }: { children: ReactNode }) {
     try {
       setIsLoadingTenants(true);
       setError(null);
-      const data = await fetchApi<Tenant[]>('/api/tenants');
-      setTenants(data);
-      if (data.length > 0 && !selectedTenantId && data[0]) {
-        setSelectedTenantIdState(data[0].id);
+      const res = await fetchApi<{ count: number; tenants: Tenant[] }>('/api/tenants');
+      const list = res.tenants || [];
+      setTenants(list);
+      if (list.length > 0 && (!selectedTenantId || !list.find((t) => t.id === selectedTenantId))) {
+        setSelectedTenantIdState(list[0]?.id || '');
       }
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Falha ao carregar tenants');
@@ -41,9 +42,12 @@ export function TenantProvider({ children }: { children: ReactNode }) {
   const refreshPendingApprovals = useCallback(async () => {
     if (!selectedTenantId) return;
     try {
-      const approvals = await fetchApi<ApprovalRequest[]>('/api/approvals', {}, selectedTenantId);
-      const pending = approvals.filter((a) => a.status === 'pending').length;
-      setPendingApprovalsCount(pending);
+      const res = await fetchApi<{ count: number; approvals: ApprovalRequest[] }>(
+        '/api/approvals?status=pending',
+        {},
+        selectedTenantId
+      );
+      setPendingApprovalsCount(res.count || 0);
     } catch {
       // Ignora erro silencioso no polling/refresh
     }

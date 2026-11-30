@@ -13,19 +13,17 @@ export type LlmTier = 'FAST' | 'SMART' | 'FALLBACK';
 export interface Tenant {
   id: string;
   name: string;
-  monthlyBudgetUsd: number;
-  perTaskBudgetUsd: number;
+  maxTaskBudgetUsd: number;
   autoApproveLimitBrl: number;
   allowedTools: string[];
 }
 
 export interface Invoice {
   id: string;
-  tenantId: string;
   customerName: string;
   customerTaxId: string;
-  amountCents: number;
-  status: 'open' | 'overdue' | 'paid' | 'refunded';
+  amountBrl: number;
+  status: 'open' | 'overdue' | 'paid' | 'cancelled';
   dueDate: string;
 }
 
@@ -76,16 +74,12 @@ export interface ApprovalRequest {
 
 export interface TurnResponse {
   sessionId: string;
-  response: string;
-  sessionStatus: SessionStatus;
+  status: string;
+  answer: string;
+  humanEscalation: boolean;
   approvalId?: string;
-  metrics: {
-    latencyMs: number;
-    tokensUsed: number;
-    costUsd: number;
-    turnsCount: number;
-    activeTier: string;
-  };
+  steps: number;
+  turnCostUsd: number;
 }
 
 export interface SessionDetail extends AgentSession {

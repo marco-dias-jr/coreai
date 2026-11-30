@@ -40,11 +40,10 @@ export class ApprovalsController {
   }
 
   @Post(':id/resolve')
-  @UsePipes(new ZodValidationPipe(resolveSchema))
   async resolveApproval(
     @TenantId() tenantId: string,
     @Param('id') id: string,
-    @Body() body: ResolveDto,
+    @Body(new ZodValidationPipe(resolveSchema)) body: ResolveDto,
   ) {
     try {
       const result = await this.approvalService.resolveApproval({

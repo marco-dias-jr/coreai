@@ -33,7 +33,12 @@ export default function TraceExplorerPage() {
     if (!selectedTenant) return;
     try {
       setIsLoadingSessions(true);
-      const data = await fetchApi<AgentSession[]>('/api/sessions', {}, selectedTenant.id);
+      const res = await fetchApi<{ count: number; sessions: AgentSession[] }>(
+        '/api/sessions',
+        {},
+        selectedTenant.id
+      );
+      const data = res.sessions || [];
       setSessions(data);
       if (data.length > 0 && !selectedSessionId && data[0]) {
         setSelectedSessionId(data[0].id);

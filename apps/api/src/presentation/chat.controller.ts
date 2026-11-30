@@ -16,10 +16,9 @@ export class ChatController {
   constructor(private readonly orchestrator: AgentOrchestratorService) {}
 
   @Post('turn')
-  @UsePipes(new ZodValidationPipe(turnSchema))
   async handleTurn(
     @TenantId() tenantId: string,
-    @Body() body: TurnDto,
+    @Body(new ZodValidationPipe(turnSchema)) body: TurnDto,
   ) {
     const result = await this.orchestrator.handleTurn({
       tenantId,
